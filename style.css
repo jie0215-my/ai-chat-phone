@@ -67,3 +67,7 @@ textarea { resize: vertical; }
 .note .h { font-weight: 700; font-size: 17px; display: block; margin-top: 8px; }
 .toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: #000c; color: #fff; padding: 8px 14px; border-radius: 18px; font-size: 14px; z-index: 20; max-width: 86vw; text-align: center; }
 [hidden] { display: none !important; }
+
+.imgs { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.img-btn { text-align: left; font-size: 14px; overflow-wrap: anywhere; }
+.full-img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin-bottom: 8px; }

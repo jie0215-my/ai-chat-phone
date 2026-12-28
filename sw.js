@@ -42,7 +42,7 @@ self.addEventListener('push', (e) => {
   e.waitUntil((async () => {
     await self.registration.showNotification(d.title || 'AI 群聊', {
       body: d.body || '', tag: d.attId ? `att-${d.attId}` : `ev-${d.seq || Date.now()}`,
-      icon: 'icon-192.png', badge: 'icon-192.png', data: { key: d.key || '' },
+      icon: 'icon-192.png', badge: 'icon-192.png', data: { key: d.key || '', tab: d.tab || '' },
     });
     for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage('refresh');
   })());
@@ -51,9 +51,11 @@ self.addEventListener('push', (e) => {
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
   const page = e.notification.data && /^need|^quota|^taskStuck|^violation/.test(e.notification.data.key) ? './' : './#feed';
+  // AI 的回答：直接打开那个对话
+  const tab = (e.notification.data && e.notification.data.tab) || '';
   e.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: 'window' });
-    if (all.length) { await all[0].focus(); all[0].postMessage('refresh'); return; }
-    await self.clients.openWindow(page);
+    if (all.length) { await all[0].focus(); all[0].postMessage(tab ? { open: tab } : 'refresh'); return; }
+    await self.clients.openWindow(tab ? `./#chat=${encodeURIComponent(tab)}` : page);
   })());
 });

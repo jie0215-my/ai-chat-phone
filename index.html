@@ -24,13 +24,19 @@
 
 <main>
   <section id="page-todo" class="page"></section>
+  <section id="page-chats" class="page" hidden>
+    <input id="chats-find" type="text" placeholder="找对话（标题或最后一句）">
+    <div id="chats-list"></div>
+  </section>
   <section id="page-feed" class="page" hidden></section>
   <section id="page-send" class="page" hidden>
     <div class="card">
       <h2>交给 AI</h2>
+      <label class="hint" for="chat-to">发到哪个对话</label>
+      <select id="chat-to"></select>
       <div id="member-chips" class="chips"></div>
       <textarea id="chat-text" rows="4" placeholder="例如：@Claude 帮我查一下明天的日程有没有冲突"></textarea>
-      <button id="chat-send" class="primary">发到群聊</button>
+      <button id="chat-send" class="primary">送出</button>
       <p class="hint" id="chat-hint"></p>
     </div>
     <div class="card">
@@ -57,10 +63,27 @@
 
 <nav id="tabs">
   <button data-tab="todo" class="on"><span>待处理</span><b id="n-todo" hidden></b></button>
+  <button data-tab="chats"><span>对话</span><b id="n-chats" hidden></b></button>
   <button data-tab="feed"><span>消息</span><b id="n-feed" hidden></b></button>
   <button data-tab="send"><span>发送</span><b id="n-out" hidden></b></button>
   <button data-tab="files"><span>资料</span></button>
 </nav>
+
+<div id="thread" class="thread" hidden>
+  <header>
+    <div class="top-line">
+      <button id="thread-back" class="icon" aria-label="返回">‹</button>
+      <strong id="thread-title"></strong>
+      <button id="thread-refresh" class="icon" aria-label="刷新">⟳</button>
+    </div>
+    <div id="thread-sub" class="sub"></div>
+  </header>
+  <div id="thread-body" class="thread-body"></div>
+  <footer>
+    <div id="thread-who" class="chips"></div>
+    <div class="custom"><textarea id="thread-text" rows="1" placeholder="回复这个对话"></textarea><button id="thread-send">送出</button></div>
+  </footer>
+</div>
 
 <div id="sheet" class="sheet" hidden>
   <div class="sheet-body">
